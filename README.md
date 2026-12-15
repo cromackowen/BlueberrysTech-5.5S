@@ -7,10 +7,16 @@ A static browser-tool hub. No build step, keys or paid services.
 2. Open Settings > Pages. Under "Build and deployment", choose "Deploy from a branch".
 3. Pick `main` and `/ (root)`, then Save. Your site address appears on that page after a few minutes.
 
-## Adding real AI later
-The AI page is local only. Never put an API key in these files. You would need a serverless
-function that holds the key in an environment variable (for example `AI_API_KEY`), limits who
-can call it and how often, and returns the reply to this site.
+## Firebase setup
+1. At console.firebase.google.com create a project on the free Spark plan and add a Web app.
+2. Copy its config values into `firebase-config.js`.
+3. Authentication > Sign-in method: enable Google. Under Settings > Authorized domains add `YOURNAME.github.io`.
+4. Create a Firestore database in production mode.
+5. Sign in once on your site, copy your UID from Authentication > Users, and replace `PASTE_OWNER_UID` in both `firebase-config.js` and `firestore.rules`.
+6. Paste `firestore.rules` into Firestore > Rules and Publish. Upload all files to GitHub again.
+
+## AI
+Create a Groq or OpenRouter key and type it into the AI page. Never put it in a repository file.
 
 ## Manual test checklist
 - [ ] All 8 navigation items open and highlight
@@ -23,3 +29,8 @@ can call it and how often, and returns the reply to this site.
 - [ ] Timer: start, pause, reset, finish at 1 minute
 - [ ] Counter updates as you type
 - [ ] Delete data empties snippets
+- [ ] Two accounts: claim names, send a direct message and a group message
+- [ ] A non-owner cannot see the other account's private links or add shared links
+- [ ] Owner name shows dark blue
+- [ ] AI: ask it to save a link and send a message; cancel one
+- [ ] Browser: Wikipedia loads and search works
