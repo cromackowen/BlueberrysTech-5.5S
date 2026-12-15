@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function owner() { return signedIn() && me() == 'PASTE_OWNER_UID'; }
+    match /usernames/{name} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == me()
+        && name.matches('^[a-z0-9_]{3,20}$')
+        && getAfter(/databases/$(db)/documents/profiles/$(me())).data.username == name;
+    }
+    match /profiles/{uid} {
+      allow get: if signedIn();
+      allow create: if signedIn() && uid == me()
+        && getAfter(/databases/$(db)/documents/usernames/$(request.resource.data.username)).data.uid == uid;
+    }
+    match /users/{uid}/links/{id} { allow read, write: if signedIn() && me() == uid; }
+    match /shared/{id} { allow read: if signedIn(); allow write: if owner(); }
+    match /chats/{chat} {
+      allow read: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn() && me() in request.resource.data.members
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && (request.resource.data.group == true
+          ? !chat.matches('.*_.*') && request.resource.data.members.size() <= 20
+          : request.resource.data.members.size() == 2
+            && chat == request.resource.data.members[0] + '_' + request.resource.data.members[1]);
+      // The only allowed change is removing yourself (leaving)
+      allow update: if signedIn() && me() in resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        && request.resource.data.members == resource.data.members.removeAll([me()]);
+      match /messages/{m} {
+        function member() { return signedIn() && me() in get(/databases/$(db)/documents/chats/$(chat)).data.members; }
+        allow read: if member();
+        allow create: if member() && request.resource.data.from == me()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+          && request.resource.data.at == request.time;
+      }
+    }
+  }
+}
