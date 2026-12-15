@@ -17,7 +17,7 @@
   <header>
     <button id="menu" aria-expanded="false" aria-controls="side">☰ Menu</button>
     <span id="crumb"></span>
-    <button id="theme">Light theme</button>
+    <button id="account" disabled>Sign in with Google</button><button id="theme">Light theme</button>
   </header>
   <main id="main" tabindex="-1">
 
@@ -33,11 +33,42 @@
 
     <section id="assistant">
       <h1>AI Assistant</h1>
-      <p class="note">Local only: no AI service is connected. Write a prompt here, then copy it into the assistant you use.</p>
+      <p class="note">Uses gpt-oss-20b with your own key, sent only to the provider you pick. Other code on this site's address could read a stored key, so don't use this on a shared device. Actions ask for your approval.</p>
+      <label for="provider">Provider</label><select id="provider"><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select>
+      <label for="key">API key</label><input id="key" type="password" autocomplete="off">
+      <label><input type="checkbox" id="remember" style="width:auto;min-height:0"> Remember key on this device</label>
       <div class="row" id="prompts"></div>
-      <label for="prompt">Prompt</label>
-      <textarea id="prompt" rows="7"></textarea>
-      <div class="row"><button data-copy="prompt">Copy prompt</button></div>
+      <label for="prompt">Prompt</label><textarea id="prompt" rows="6"></textarea>
+      <div class="row"><button id="ask">Send</button><button data-copy="prompt">Copy prompt</button></div>
+      <pre id="answer" role="status"></pre>
+    </section>
+
+    <section id="links">
+      <h1>My Links</h1><p>Sign in to save links. Yours are private to your account.</p>
+      <label for="ltitle">Title</label><input id="ltitle" maxlength="80">
+      <label for="lurl">Address</label><input id="lurl" placeholder="https://">
+      <div class="row"><button id="addmine">Add to my links</button><span id="ownerbox" hidden><button id="addshared">Owner: share with everyone</button></span></div>
+      <h2>Yours</h2><ul id="mylinks"></ul>
+      <h2>From the owner</h2><ul id="shared"></ul>
+    </section>
+
+    <section id="messages">
+      <h1>Messages</h1><p>Sign in to chat. Only message people you know, and don't share private details.</p>
+      <div id="namebox" hidden><label for="uname">Pick a username (permanent)</label><input id="uname" maxlength="20" autocapitalize="off"><div class="row"><button id="claim">Claim username</button></div></div>
+      <label for="to">Username, or several separated by commas for a group</label><input id="to" autocapitalize="off">
+      <label for="gname">Group name (groups only)</label><input id="gname" maxlength="40">
+      <div class="row"><button id="newchat">Start chat</button></div>
+      <div class="row" id="chats"></div>
+      <h2 id="chatname">Choose a chat</h2><div id="messageslist" class="card" aria-live="polite"></div>
+      <label for="msg">Message</label><input id="msg" maxlength="1000">
+      <div class="row"><button id="send">Send</button><button id="leave">Leave group</button></div>
+    </section>
+
+    <section id="browser">
+      <h1>Browser</h1><p>Some sites refuse to load inside other pages. Use “Open in new tab” for those.</p>
+      <form id="bform"><label for="address">Address or Wikipedia search</label><input id="address" autocapitalize="off">
+      <div class="row"><button>Go</button><button type="button" id="back">Back</button><button type="button" id="fwd">Forward</button><button type="button" id="reload">Reload</button><button type="button" id="home">Home</button><a id="external" target="_blank" rel="noopener noreferrer">Open in new tab</a></div></form>
+      <iframe id="frame" title="In-site browser" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
     </section>
 
     <section id="studio">
@@ -112,6 +143,8 @@
   <form method="dialog"><button>Close</button></form>
 </dialog>
 <p id="toast" role="status"></p>
+<script src="firebase-config.js"></script>
 <script src="app.js"></script>
+<script src="cloud.js"></script>
 </body>
 </html>
