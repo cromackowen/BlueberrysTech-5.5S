@@ -24,7 +24,7 @@ async function copy(text) {
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copy($(b.dataset.copy).value));
 
 /* Navigation */
-const pages = { overview: 'Overview', assistant: 'AI Assistant', studio: 'Script Studio', bookmarklets: 'Bookmarklets', lab: 'Web Lab', games: 'Games', utilities: 'Utilities', settings: 'Settings' };
+const pages = { overview: 'Overview', assistant: 'AI Assistant', studio: 'Script Studio', links: 'My Links', messages: 'Messages', browser: 'Browser', bookmarklets: 'Bookmarklets', lab: 'Web Lab', games: 'Games', utilities: 'Utilities', settings: 'Settings' };
 for (const [id, name] of Object.entries(pages)) {
   $('nav').append(el('a', name, { href: '#' + id }));
   if (id !== 'overview') $('quick').append(el('a', name, { href: '#' + id }));
@@ -220,7 +220,8 @@ reset();
 $('clear').onclick = () => {
   if (!confirm('Delete all saved snippets and preferences on this device?')) return;
   try {
-    ['snippets', 'theme'].forEach(k => localStorage.removeItem('bb2.' + k));
+    ['snippets', 'theme', 'key.groq', 'key.openrouter'].forEach(k => { localStorage.removeItem('bb2.' + k); sessionStorage.removeItem('bb2.' + k); });
+    $('key').value = '';
     edit(); renderList(); setTheme('dark'); $('cmsg').textContent = 'Local data deleted.';
   } catch { $('cmsg').textContent = 'This browser blocked access to storage.'; }
 };
