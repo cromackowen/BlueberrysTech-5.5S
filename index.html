@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueberry's Tech 2.0</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside id="side">
+  <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="12"/><path d="M12 7l4 4 4-4-1 6h-6z"/></svg> Blueberry's Tech 2.0</p>
+  <nav id="nav" aria-label="Main"></nav>
+</aside>
+<div id="shade"></div>
+<div class="page">
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="side">☰ Menu</button>
+    <span id="crumb"></span>
+    <button id="theme">Light theme</button>
+  </header>
+  <main id="main" tabindex="-1">
+
+    <section id="overview">
+      <h1>Your tools, on one bench.</h1>
+      <p>Scripts, helpers, experiments and breaks. Everything runs in this browser.</p>
+      <div class="grid" id="quick"></div>
+      <h2>Recently added</h2>
+      <p>Web Lab, Bookmarklets, and the Games corner.</p>
+      <h2>Workspace status</h2>
+      <p id="status" class="card"></p>
+    </section>
+
+    <section id="assistant">
+      <h1>AI Assistant</h1>
+      <p class="note">Local only: no AI service is connected. Write a prompt here, then copy it into the assistant you use.</p>
+      <div class="row" id="prompts"></div>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="7"></textarea>
+      <div class="row"><button data-copy="prompt">Copy prompt</button></div>
+    </section>
+
+    <section id="studio">
+      <h1>Script Studio</h1>
+      <p class="note">Code here is never run. Don't save passwords or keys. Saved snippets stay in this browser on this device, and clearing site data removes them.</p>
+      <label for="sname">Snippet name</label>
+      <input id="sname" maxlength="60">
+      <label for="code">JavaScript</label>
+      <textarea id="code" rows="12" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+      <div class="row"><button id="save">Save</button><button data-copy="code">Copy code</button><button id="new">New</button></div>
+      <p id="smsg" role="status"></p>
+      <h2>Saved snippets</h2>
+      <ul id="list"></ul>
+    </section>
+
+    <section id="bookmarklets">
+      <h1>Bookmarklets</h1>
+      <p>To install one: bookmark any page, edit that bookmark, replace its address with the copied code, and name it. Then open it from your bookmarks while on the page you want. Some sites block bookmarklets.</p>
+      <div id="marks"></div>
+    </section>
+
+    <section id="lab">
+      <h1>Web Lab</h1>
+      <p class="note">Test only public APIs, or ones you own or have permission to test. Requests are GET over HTTPS with no cookies or credentials. Don't put keys in the URL.</p>
+      <form id="lform">
+        <label for="url">API address</label>
+        <input id="url" type="url" placeholder="https://" required autocapitalize="off">
+        <div class="row"><button>Send GET request</button></div>
+      </form>
+      <p id="lstat" role="status">No request sent yet.</p>
+      <pre id="out" tabindex="0"></pre>
+      <p>A “could not read” error often means the server doesn't allow this site to read it (CORS). It doesn't prove the server is offline.</p>
+    </section>
+
+    <section id="games">
+      <h1>Games</h1>
+      <h2>Noughts and crosses</h2>
+      <p id="tmsg" role="status"></p>
+      <div class="board three" id="ttt"></div>
+      <button id="treset">Play again</button>
+      <h2>Memory pairs</h2>
+      <p id="mmsg" role="status"></p>
+      <div class="board four" id="mem"></div>
+      <button id="mreset">Shuffle and restart</button>
+    </section>
+
+    <section id="utilities">
+      <h1>Utilities</h1>
+      <h2>Text counter</h2>
+      <label for="text">Your text</label>
+      <textarea id="text" rows="6"></textarea>
+      <p id="counts" role="status"></p>
+      <h2>Focus timer</h2>
+      <label for="mins">Length</label>
+      <select id="mins"><option value="25">25 minutes</option><option value="15">15 minutes</option><option value="5">5 minutes</option><option value="1">1 minute</option></select>
+      <p id="time" role="timer"></p>
+      <div class="row"><button id="start">Start</button><button id="rtimer">Reset</button></div>
+    </section>
+
+    <section id="settings">
+      <h1>Settings</h1>
+      <div class="row"><button id="theme2">Switch theme</button><button id="clear">Delete snippets and preferences</button></div>
+      <p id="cmsg" role="status"></p>
+      <h2>About</h2>
+      <p>Blueberry's Tech 2.0, version 2.0.0. Plain HTML, CSS and JavaScript. Your snippets and theme are stored in localStorage, which is specific to this browser and device.</p>
+    </section>
+  </main>
+</div>
+<dialog id="manual">
+  <p>Copying was blocked. Select the text below and copy it yourself.</p>
+  <textarea id="mtext" rows="8" readonly></textarea>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="app.js"></script>
+</body>
+</html>
